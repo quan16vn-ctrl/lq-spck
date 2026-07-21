@@ -1,0 +1,793 @@
+<!doctype html>
+
+<html class="dark" lang="vi">
+    <head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+        <title>KINETIC AEGIS | Arena of Valor Account Shop</title>
+        <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600;700;800&amp;display=swap"
+            rel="stylesheet"
+        />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+            rel="stylesheet"
+        />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+            rel="stylesheet"
+        />
+        <script id="tailwind-config">
+            tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        colors: {
+                            "surface-container-low": "#091328",
+                            "inverse-surface": "#faf8ff",
+                            "surface-bright": "#1f2b49",
+                            "surface-container-highest": "#192540",
+                            "on-background": "#dee5ff",
+                            "on-tertiary": "#490010",
+                            "error-dim": "#d7383b",
+                            "on-primary-container": "#5b4b00",
+                            "on-error": "#490006",
+                            "secondary-fixed-dim": "#1cd5ff",
+                            "primary-fixed": "#ffd709",
+                            "on-tertiary-fixed-variant": "#780021",
+                            "on-primary-fixed-variant": "#665500",
+                            "tertiary-fixed-dim": "#ff7986",
+                            "on-primary-fixed": "#453900",
+                            "surface-container": "#0f1930",
+                            "tertiary-dim": "#ff6f7e",
+                            "surface-dim": "#060e20",
+                            "primary-dim": "#efc900",
+                            "tertiary-container": "#fc4563",
+                            "primary-fixed-dim": "#efc900",
+                            "on-secondary": "#004352",
+                            "on-tertiary-fixed": "#39000b",
+                            "on-surface-variant": "#a3aac4",
+                            "on-secondary-fixed-variant": "#00586c",
+                            "on-error-container": "#ffa8a3",
+                            "secondary-dim": "#00c3eb",
+                            tertiary: "#ff6f7e",
+                            "on-surface": "#dee5ff",
+                            background: "#060e20",
+                            secondary: "#00d2fd",
+                            "on-secondary-container": "#eefaff",
+                            "surface-variant": "#192540",
+                            error: "#ff716c",
+                            "error-container": "#9f0519",
+                            "surface-tint": "#ffe792",
+                            "tertiary-fixed": "#ff9099",
+                            "secondary-fixed": "#79dfff",
+                            "primary-container": "#ffd709",
+                            "surface-container-high": "#141f38",
+                            "inverse-primary": "#705e00",
+                            "outline-variant": "#40485d",
+                            surface: "#060e20",
+                            "surface-container-lowest": "#000000",
+                            "on-secondary-fixed": "#003a47",
+                            "on-tertiary-container": "#100001",
+                            "secondary-container": "#00677e",
+                            "inverse-on-surface": "#4d556b",
+                            primary: "#ffe792",
+                            outline: "#6d758c",
+                            "on-primary": "#655400",
+                        },
+                        fontFamily: {
+                            headline: ["Space Grotesk"],
+                            body: ["Manrope"],
+                            label: ["Manrope"],
+                        },
+                        borderRadius: {
+                            DEFAULT: "0.25rem",
+                            lg: "0.5rem",
+                            xl: "0.75rem",
+                            full: "9999px",
+                        },
+                    },
+                },
+            };
+        </script>
+        <style>
+            .material-symbols-outlined {
+                font-variation-settings:
+                    "FILL" 0,
+                    "wght" 400,
+                    "GRAD" 0,
+                    "opsz" 24;
+            }
+            .hero-clip {
+                clip-path: polygon(0 0, 100% 0, 95% 100%, 0% 100%);
+            }
+            .card-clip {
+                clip-path: polygon(0 0, 100% 0, 100% 90%, 90% 100%, 0 100%);
+            }
+            .glow-hover:hover {
+                box-shadow: 0 0 20px rgba(0, 210, 253, 0.4);
+            }
+            .gold-glow {
+                box-shadow: 0 0 15px rgba(255, 231, 146, 0.3);
+            }
+        </style>
+        <style>
+            @keyframes spin-to-win {
+                from {
+                    transform: rotate(0deg);
+                }
+                to {
+                    transform: rotate(var(--end-rotation));
+                }
+            }
+            .spinning {
+                animation: spin-to-win 4s cubic-bezier(0.15, 0, 0.15, 1)
+                    forwards;
+            }
+            #lucky-wheel-container {
+                transition: transform 4s cubic-bezier(0.15, 0, 0.15, 1);
+            }
+            .modal-active {
+                display: flex !important;
+                animation: fadeIn 0.3s ease-out;
+            }
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                    transform: scale(0.9);
+                }
+                to {
+                    opacity: 1;
+                    transform: scale(1);
+                }
+            }
+        </style>
+    </head>
+    <body
+        class="bg-background text-on-background font-body selection:bg-secondary/30"
+    >
+        <!-- Top Navigation Bar -->
+        <nav
+            class="fixed top-0 w-full z-50 bg-slate-950/60 backdrop-blur-xl border-b border-white/10 shadow-[0_10px_15px_-3px_rgba(0,212,255,0.2)]"
+        >
+            <div
+                class="flex justify-between items-center h-20 px-8 max-w-screen-2xl mx-auto"
+            >
+                <div
+                    class="text-2xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-yellow-200 to-yellow-500 font-headline uppercase"
+                >
+                    <a href="index.html"> KINETIC AEGIS </a>
+                </div>
+                <div
+                    class="hidden md:flex space-x-8 font-headline uppercase tracking-widest text-sm"
+                >
+                    <a
+                        class="text-yellow-400 border-b-2 border-yellow-400 pb-1"
+                        href="#"
+                        >Home</a
+                    >
+                    <a
+                        class="text-slate-400 hover:text-cyan-300 transition-colors"
+                        href="#"
+                        >Top-up</a
+                    >
+                    <a
+                        class="text-slate-400 hover:text-cyan-300 transition-colors"
+                        href="#"
+                        >Boosting</a
+                    >
+                    <a
+                        class="text-slate-400 hover:text-cyan-300 transition-colors"
+                        href="wow.html"
+                        >Spin</a
+                    >
+                    <a
+                        class="text-slate-400 hover:text-cyan-300 transition-colors"
+                        href="#"
+                        >News</a
+                    >
+                </div>
+                <div class="flex items-center gap-4">
+                    <a href="login2.html">
+                        <button
+                            class="px-6 py-2 rounded-sm border border-secondary text-secondary font-bold hover:bg-secondary/10 transition-all scale-95 active:scale-90"
+                        >
+                            Login
+                        </button>
+                    </a>
+                    <a href="logup.html">
+                        <button
+                            class="px-6 py-2 rounded-sm bg-gradient-to-r from-yellow-200 to-yellow-500 text-on-primary-fixed font-black uppercase tracking-tighter shadow-lg hover:shadow-yellow-500/20 transition-all scale-95 active:scale-90"
+                        >
+                            Register
+                        </button>
+                    </a>
+                </div>
+            </div>
+        </nav>
+        <main class="pt-20">
+            <!-- Hero Slider Section -->
+            <section class="relative h-[819px] w-full overflow-hidden">
+                <div
+                    class="absolute inset-0 bg-cover bg-center"
+                    data-alt="Cinematic high-fantasy arena background with glowing blue magical particles and dramatic lighting, digital art style."
+                    style="
+                        background-image: url(&quot;https://lienquan.garena.vn/wp-content/uploads/2024/05/e2b54af092b6c680b33c91efffbf39a55fbcbef2bf9941.jpg&quot;);
+                    "
+                >
+                    <div
+                        class="absolute inset-0 bg-gradient-to-r from-background via-background/40 to-transparent"
+                    ></div>
+                </div>
+                <div
+                    class="relative h-full max-w-screen-2xl mx-auto px-8 flex flex-col justify-center items-start z-10"
+                >
+                    <div
+                        class="inline-block px-4 py-1 mb-6 bg-secondary/20 border-l-4 border-secondary text-secondary font-headline tracking-tighter"
+                    >
+                        LIMITED TIME OFFERS
+                    </div>
+                    <h1
+                        class="font-headline text-6xl md:text-8xl font-black tracking-tighter text-white mb-4 leading-none"
+                    >
+                        SĂN ACC
+                        <span
+                            class="text-transparent bg-clip-text bg-gradient-to-b from-primary to-primary-container"
+                            >FULL SKIN</span
+                        ><br />TẠI ĐÂY
+                    </h1>
+                    <p
+                        class="max-w-xl text-on-surface-variant text-lg mb-8 font-light"
+                    >
+                        Arbiter of Digital Assets. Access the most prestigious
+                        Arena of Valor accounts with Divine and SSS limited
+                        edition skins.
+                    </p>
+                    <div class="flex gap-4">
+                        <button
+                            class="hero-clip px-10 py-4 bg-primary text-on-primary font-black font-headline text-xl hover:bg-primary-container transition-colors gold-glow"
+                        >
+                            SHOP NOW
+                        </button>
+                        <button
+                            class="px-10 py-4 border border-outline-variant text-white font-headline text-xl hover:bg-white/5 transition-all"
+                        >
+                            VIEW RARES
+                        </button>
+                    </div>
+                </div>
+                <!-- Floating Hero Character (Visual Asymmetry) -->
+                <div
+                    class="absolute right-0 bottom-0 w-1/2 h-full hidden lg:block pointer-events-none"
+                ></div>
+            </section>
+            <!-- Filter Bar -->
+            <section class="relative -mt-12 z-20 px-8 max-w-screen-2xl mx-auto">
+                <div
+                    class="bg-surface-container-high p-6 rounded-xl border-t border-white/5 shadow-2xl backdrop-blur-md flex flex-wrap gap-6 items-end"
+                >
+                    <div class="flex-1 min-w-[200px]">
+                        <label
+                            class="block text-xs font-headline uppercase tracking-widest text-primary mb-2"
+                            >Rank Level</label
+                        >
+                        <select
+                            class="w-full bg-surface-container-highest border-none rounded-lg text-on-surface focus:ring-2 focus:ring-secondary"
+                        >
+                            <option>Tất cả Rank</option>
+                            <option>Chiến Tướng</option>
+                            <option>Cao Thủ</option>
+                            <option>Tinh Anh</option>
+                        </select>
+                    </div>
+                    <div class="flex-1 min-w-[200px]">
+                        <label
+                            class="block text-xs font-headline uppercase tracking-widest text-primary mb-2"
+                            >Price Range</label
+                        >
+                        <select
+                            class="w-full bg-surface-container-highest border-none rounded-lg text-on-surface focus:ring-2 focus:ring-secondary"
+                        >
+                            <option>Mọi mức giá</option>
+                            <option>Dưới 100k</option>
+                            <option>100k - 500k</option>
+                            <option>Trên 500k</option>
+                        </select>
+                    </div>
+                    <div class="flex-1 min-w-[200px]">
+                        <label
+                            class="block text-xs font-headline uppercase tracking-widest text-primary mb-2"
+                            >Account Type</label
+                        >
+                        <select
+                            class="w-full bg-surface-container-highest border-none rounded-lg text-on-surface focus:ring-2 focus:ring-secondary"
+                        >
+                            <option>Loại tài khoản</option>
+                            <option>Beginner</option>
+                            <option>Pro Rank</option>
+                            <option>Premium Rare</option>
+                        </select>
+                    </div>
+                    <button
+                        class="bg-secondary text-on-secondary px-8 py-3 rounded-lg font-bold flex items-center gap-2 hover:brightness-110 transition-all"
+                    >
+                        <span class="material-symbols-outlined">search</span>
+                        FILTER ACCOUNTS
+                    </button>
+                </div>
+            </section>
+            <!-- Account Categories -->
+            <section class="py-24 px-8 max-w-screen-2xl mx-auto space-y-20">
+                <!-- Premium / Siêu Phẩm -->
+                <div>
+                    <div class="flex justify-between items-end mb-10">
+                        <div>
+                            <h2
+                                class="font-headline text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-yellow-200 to-yellow-500 uppercase italic"
+                            >
+                                Premium Siêu Phẩm
+                            </h2>
+                            <p class="text-on-surface-variant mt-2">
+                                Rare skins (SSS, SS, SS+)
+                            </p>
+                        </div>
+                        <div class="">
+                            <a
+                                href="./create-charactor.html"
+                                class="hero-clip px-10 py-4 bg-primary text-on-primary font-black font-headline text-xl hover:bg-primary-container transition-colors gold-glow"
+                            >
+                                CREATE NEW CHARACTER
+                            </a>
+                        </div>
+                    </div>
+                    <div
+                        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"
+                        id="product-container"
+                    >
+                        <!-- <a
+                            href="detail.html"
+                            class="block group bg-surface-container-low rounded-xl overflow-hidden border border-white/5 glow-hover transition-all duration-500 relative"
+                        >
+                            <div
+                                class="absolute top-4 right-4 z-10 bg-tertiary-container text-on-tertiary px-3 py-1 rounded-full text-xs font-bold font-headline"
+                            >
+                                LEGENDARY
+                            </div>
+                            <div class="h-64 overflow-hidden relative">
+                                <img
+                                    class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                                    data-alt="Cyberpunk fantasy warrior silhouette with neon blue accents, dark and mysterious mood."
+                                    src="https://lienquan.garena.vn/wp-content/uploads/2024/05/cbe26f3fd92e6a3ac8a9aee2db72b9ea6594fc5c470c21.jpg"
+                                />
+                                <a href="raz.html">
+                                    <div
+                                        class="absolute inset-0 bg-gradient-to-t from-surface-container-low to-transparent"
+                                    ></div>
+                                </a>
+                            </div>
+                            <div class="p-6">
+                                <h3
+                                    class="text-xl font-headline font-bold text-white mb-2"
+                                >
+                                    <a href="raz.html">Raz Bão Vũ Cuồng Lôi</a>
+                                </h3>
+                                <div class="flex gap-2 mb-4">
+                                    <span
+                                        class="text-[10px] bg-white/10 px-2 py-0.5 rounded text-on-surface-variant"
+                                        >RANK T.ANH</span
+                                    >
+                                    <span
+                                        class="text-[10px] bg-white/10 px-2 py-0.5 rounded text-on-surface-variant"
+                                        >250 SKINS</span
+                                    >
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span
+                                        class="text-2xl font-black text-primary"
+                                        >1.500.000đ</span
+                                    >
+                                    <button
+                                        class="p-2 bg-secondary text-on-secondary rounded-lg"
+                                    >
+                                        <a href="raz.html">
+                                            <span
+                                                class="material-symbols-outlined"
+                                                >shopping_cart</span
+                                            >
+                                        </a>
+                                    </button>
+                                </div>
+                            </div>
+                        </a>
+                        <div
+                            class="group bg-surface-container-low rounded-xl overflow-hidden border border-white/5 glow-hover transition-all duration-500 relative"
+                        >
+                            <div class="h-64 overflow-hidden relative">
+                                <img
+                                    class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                                    data-alt="Swirling energy vortex of deep blue and purple nebula, cosmic digital art."
+                                    src="https://lienquan.garena.vn/wp-content/uploads/2024/05/Yorn-Ky-gia-dieu-ky.jpg"
+                                />
+                                <a href="yorn.html">
+                                    <div
+                                        class="absolute inset-0 bg-gradient-to-t from-surface-container-low to-transparent"
+                                    ></div>
+                                </a>
+                            </div>
+                            <div class="p-6">
+                                <h3
+                                    class="text-xl font-headline font-bold text-white mb-2"
+                                >
+                                    <a href="yorn.html">Yorn Ký Giả Diệu Kỳ</a>
+                                </h3>
+                                <div class="flex gap-2 mb-4">
+                                    <span
+                                        class="text-[10px] bg-white/10 px-2 py-0.5 rounded text-on-surface-variant"
+                                        >MAX GOLD</span
+                                    >
+                                    <span
+                                        class="text-[10px] bg-white/10 px-2 py-0.5 rounded text-on-surface-variant"
+                                        >180 SKINS</span
+                                    >
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span
+                                        class="text-2xl font-black text-primary"
+                                        >150.000đ</span
+                                    >
+                                    <button
+                                        class="p-2 bg-secondary text-on-secondary rounded-lg"
+                                    >
+                                        <a href="yorn.html">
+                                            <span
+                                                class="material-symbols-outlined"
+                                                >shopping_cart</span
+                                            >
+                                        </a>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div
+                            class="group bg-surface-container-low rounded-xl overflow-hidden border border-white/5 glow-hover transition-all duration-500 relative"
+                        >
+                            <div class="h-64 overflow-hidden relative">
+                                <img
+                                    class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                                    data-alt="Iridescent liquid metal texture reflecting gold and blue light, high-end abstract design."
+                                    src="https://lienquan.garena.vn/wp-content/uploads/2024/05/90cd11fae49cc1f2d032cf6042e5410b6593edf516ed51.jpg"
+                                />
+                                <a href="lau.html">
+                                    <div
+                                        class="absolute inset-0 bg-gradient-to-t from-surface-container-low to-transparent"
+                                    ></div>
+                                </a>
+                            </div>
+                            <div class="p-6">
+                                <h3
+                                    class="text-xl font-headline font-bold text-white mb-2"
+                                >
+                                    <a href="lau.html"
+                                        >Lauriel Thứ Nguên Vệ Thần</a
+                                    >
+                                </h3>
+                                <div class="flex gap-2 mb-4">
+                                    <span
+                                        class="text-[10px] bg-white/10 px-2 py-0.5 rounded text-on-surface-variant"
+                                        >RANK C.THỦ</span
+                                    >
+                                    <span
+                                        class="text-[10px] bg-white/10 px-2 py-0.5 rounded text-on-surface-variant"
+                                        >410 SKINS</span
+                                    >
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span
+                                        class="text-2xl font-black text-primary"
+                                        >5.000.000đ</span
+                                    >
+                                    <button
+                                        class="p-2 bg-secondary text-on-secondary rounded-lg"
+                                    >
+                                        <a href="lau.html">
+                                            <span
+                                                class="material-symbols-outlined"
+                                                >shopping_cart</span
+                                            >
+                                        </a>
+                                    </button>
+                                </div>
+                            </div>
+                        </div> -->
+                    </div>
+                </div>
+                <!-- Pro Rank Section -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+                    <div class="lg:col-span-2">
+                        <div class="flex justify-between items-end mb-8">
+                            <h2
+                                class="font-headline text-3xl font-black text-white uppercase border-l-8 border-secondary pl-6"
+                            >
+                                Pro Rank Cao
+                            </h2>
+                            <a
+                                class="text-secondary text-sm font-headline"
+                                href="#"
+                                >VIEW MORE</a
+                            >
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Pro Account Horizontal -->
+                            <div
+                                class="bg-surface-container flex h-40 rounded-xl overflow-hidden border border-white/5 hover:border-secondary/30 transition-all"
+                            >
+                                <div
+                                    class="w-1/3 bg-cover bg-center"
+                                    data-alt="Close up of gaming hardware with blue led lighting, sharp details."
+                                    imge="https://lh3.googleusercontent.com/aida-public/AB6AXuCQeZxKSIXqXIoBgOdrAfDjIzpGBG_7ab3DqxM5J7AjNmFBEOmhAeOGOcbb4baZQDSyQIMry3z-8siWl_tmJYIgKNLZ8F_9zj9lTeRNBje35WRDhpQKg4FZcDsukUUgqowtY1n0I5ufflQqGfiqfx3YmTq8qbvuDOgaKBZFcN2bohkX1Qe2Oz0FG0Ed0xttUbSuHBkpMJq9rXCfqf7f0AHLHNkinbtTRZJdd_Nf2QJ7g3pvgRq9MSjFdrVJTVoyUs-7VKudIuzYs0c"
+                                ></div>
+                                <div
+                                    class="p-5 flex-1 flex flex-col justify-between"
+                                >
+                                    <div>
+                                        <h4 class="font-bold text-white">
+                                            #12938 - Cao Thủ 50*
+                                        </h4>
+                                        <p
+                                            class="text-xs text-on-surface-variant"
+                                        >
+                                            Winrate: 78% | Hero: 80
+                                        </p>
+                                    </div>
+                                    <div
+                                        class="flex justify-between items-center"
+                                    >
+                                        <span
+                                            class="text-lg font-black text-secondary"
+                                            >450.000đ</span
+                                        >
+                                        <button
+                                            class="text-xs font-headline uppercase tracking-tighter text-on-background/60 hover:text-white"
+                                        >
+                                            Details
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div
+                                class="bg-surface-container flex h-40 rounded-xl overflow-hidden border border-white/5 hover:border-secondary/30 transition-all"
+                            >
+                                <div
+                                    class="w-1/3 bg-cover bg-center"
+                                    data-alt="Abstract dynamic shards of ice and light in deep blue space."
+                                    style="
+                                        background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuCQeZxKSIXqXIoBgOdrAfDjIzpGBG_7ab3DqxM5J7AjNmFBEOmhAeOGOcbb4baZQDSyQIMry3z-8siWl_tmJYIgKNLZ8F_9zj9lTeRNBje35WRDhpQKg4FZcDsukUUgqowtY1n0I5ufflQqGfiqfx3YmTq8qbvuDOgaKBZFcN2bohkX1Qe2Oz0FG0Ed0xttUbSuHBkpMJq9rXCfqf7f0AHLHNkinbtTRZJdd_Nf2QJ7g3pvgRq9MSjFdrVJTVoyUs-7VKudIuzYs0c&quot;);
+                                    "
+                                ></div>
+                                <div
+                                    class="p-5 flex-1 flex flex-col justify-between"
+                                >
+                                    <div>
+                                        <h4 class="font-bold text-white">
+                                            #12940 - Chiến Tướng
+                                        </h4>
+                                        <p
+                                            class="text-xs text-on-surface-variant"
+                                        >
+                                            Winrate: 65% | Hero: 102
+                                        </p>
+                                    </div>
+                                    <div
+                                        class="flex justify-between items-center"
+                                    >
+                                        <span
+                                            class="text-lg font-black text-secondary"
+                                            >890.000đ</span
+                                        >
+                                        <button
+                                            class="text-xs font-headline uppercase tracking-tighter text-on-background/60 hover:text-white"
+                                        >
+                                            Details
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div
+                                class="bg-surface-container flex h-40 rounded-xl overflow-hidden border border-white/5 hover:border-secondary/30 transition-all"
+                            >
+                                <div
+                                    class="w-1/3 bg-cover bg-center"
+                                    data-alt="Geometric 3D pattern with metallic gold highlights and shadows."
+                                    style="
+                                        background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuAvZyUKPYTAERVCXReWOh9oDrc3dZLy8QsTctot9FFqoFcG_TnzO2V0sfKSg_IBTWSytUipa38xyJd3iGj_Ye_ciHX6xC6QdR-een2i469Rk0f9USU09ffSto4iWcso5_N3RlHPujn4bL9-drWom633FQh-6nQFWIVwRkfgMiENROO2HKuLmQCX_yniSLFMaaznXuPKtUWbZ_rdHlAUG_weQtKd6wlEoQ1WM6FeyKxFWJcryXTiBu3w8oUKr8h0AvH7biFye9hcTkM&quot;);
+                                    "
+                                ></div>
+                                <div
+                                    class="p-5 flex-1 flex flex-col justify-between"
+                                >
+                                    <div>
+                                        <h4 class="font-bold text-white">
+                                            #12945 - Tinh Anh I
+                                        </h4>
+                                        <p
+                                            class="text-xs text-on-surface-variant"
+                                        >
+                                            Winrate: 90% | Hero: 45
+                                        </p>
+                                    </div>
+                                    <div
+                                        class="flex justify-between items-center"
+                                    >
+                                        <span
+                                            class="text-lg font-black text-secondary"
+                                            >250.000đ</span
+                                        >
+                                        <button
+                                            class="text-xs font-headline uppercase tracking-tighter text-on-background/60 hover:text-white"
+                                        >
+                                            Details
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div
+                                class="bg-surface-container flex h-40 rounded-xl overflow-hidden border border-white/5 hover:border-secondary/30 transition-all"
+                            >
+                                <div
+                                    class="w-1/3 bg-cover bg-center"
+                                    data-alt="Molten gold flowing over dark basalt rock, high contrast texture."
+                                    style="
+                                        background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuCTG3yvwMJZqxhPPEji2RUgot_f5o8FNgMKj7i_NHj6ZpMuCuK5UxDljglM7gvgRdpzhzlodJTnm_SQvfMRGPZ8L5869I0PTyRAC0eTGQkvpn3-fVCnyUywHWXmZRuLmR4UezaFdAja2S_o-UHLvve_brA0lHlmvf9bQthZZTqnbKoPsf4EUa4aUxiYAUcO-fjKqRiNQgBkJXi05sjOLtmUsMGsBGo2CqwfEd3mPsCFOU5QV_I4p7fNAlGLlmzip4isKoz2CnExcbg&quot;);
+                                    "
+                                ></div>
+                                <div
+                                    class="p-5 flex-1 flex flex-col justify-between"
+                                >
+                                    <div>
+                                        <h4 class="font-bold text-white">
+                                            #12952 - Cao Thủ 15*
+                                        </h4>
+                                        <p
+                                            class="text-xs text-on-surface-variant"
+                                        >
+                                            Winrate: 72% | Hero: 95
+                                        </p>
+                                    </div>
+                                    <div
+                                        class="flex justify-between items-center"
+                                    >
+                                        <span
+                                            class="text-lg font-black text-secondary"
+                                            >550.000đ</span
+                                        >
+                                        <button
+                                            class="text-xs font-headline uppercase tracking-tighter text-on-background/60 hover:text-white"
+                                        >
+                                            Details
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Beginner / Sơ Cấp (Asymmetric Column) -->
+                    <div
+                        class="bg-surface-container-high rounded-3xl p-8 border border-white/5 relative overflow-hidden"
+                    >
+                        <div
+                            class="absolute -top-10 -right-10 w-40 h-40 bg-primary/10 blur-3xl rounded-full"
+                        ></div>
+                        <h2
+                            class="font-headline text-3xl font-black text-white mb-6 uppercase leading-tight"
+                        >
+                            Student<br /><span class="text-primary"
+                                >Starter Kits</span
+                            >
+                        </h2>
+                        <p class="text-sm text-on-surface-variant mb-8">
+                            Perfect for new players. Guaranteed clean info &amp;
+                            low prices.
+                        </p>
+                        <div class="space-y-4">
+                            <div
+                                class="group flex items-center justify-between p-4 bg-background/50 rounded-xl hover:translate-x-2 transition-transform"
+                            >
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="w-12 h-12 rounded bg-surface-container-highest flex items-center justify-center font-black text-primary italic"
+                                    >
+                                        S1
+                                    </div>
+                                    <div>
+                                        <div class="text-sm font-bold">
+                                            Acc LV30 + 20K Vàng
+                                        </div>
+                                        <div
+                                            class="text-xs text-on-surface-variant"
+                                        >
+                                            Giá Rẻ Sinh Viên
+                                        </div>
+                                    </div>
+                                </div>
+                                <span class="font-black text-white"
+                                    >20.000đ</span
+                                >
+                            </div>
+                            <div
+                                class="group flex items-center justify-between p-4 bg-background/50 rounded-xl hover:translate-x-2 transition-transform"
+                            >
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="w-12 h-12 rounded bg-surface-container-highest flex items-center justify-center font-black text-primary italic"
+                                    >
+                                        S2
+                                    </div>
+                                    <div>
+                                        <div class="text-sm font-bold">
+                                            Acc Rank Bạc + 1 Skin S
+                                        </div>
+                                        <div
+                                            class="text-xs text-on-surface-variant"
+                                        >
+                                            Trắng Thông Tin
+                                        </div>
+                                    </div>
+                                </div>
+                                <span class="font-black text-white"
+                                    >50.000đ</span
+                                >
+                            </div>
+                            <div
+                                class="group flex items-center justify-between p-4 bg-background/50 rounded-xl hover:translate-x-2 transition-transform"
+                            >
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="w-12 h-12 rounded bg-surface-container-highest flex items-center justify-center font-black text-primary italic"
+                                    >
+                                        S3
+                                    </div>
+                                    <div>
+                                        <div class="text-sm font-bold">
+                                            Combo 5 Acc Trắng
+                                        </div>
+                                        <div
+                                            class="text-xs text-on-surface-variant"
+                                        >
+                                            Mua Sỉ Ưu Đãi
+                                        </div>
+                                    </div>
+                                </div>
+                                <span class="font-black text-white"
+                                    >80.000đ</span
+                                >
+                            </div>
+                        </div>
+                        <button
+                            class="w-full mt-10 py-4 border-2 border-dashed border-outline-variant text-on-surface-variant font-bold rounded-xl hover:border-primary hover:text-primary transition-colors"
+                        >
+                            VIEW MORE STARTERS
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <!-- Firebase SDK -->
+        <script
+            defer
+            src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"
+        ></script>
+        <script
+            defer
+            src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"
+        ></script>
+        <script
+            defer
+            src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"
+        ></script>
+        <!-- Link config -->
+        <script defer src="./firebase.config.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        <script defer src="./js/render-product.js"></script>
+    </body>
+</html>

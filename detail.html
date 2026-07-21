@@ -1,0 +1,655 @@
+<!doctype html>
+
+<html class="dark" lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+        <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600;700;800&amp;display=swap"
+            rel="stylesheet"
+        />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+            rel="stylesheet"
+        />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+            rel="stylesheet"
+        />
+        <script id="tailwind-config">
+            tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        colors: {
+                            "inverse-on-surface": "#4d556b",
+                            "secondary-container": "#00677e",
+                            "on-secondary-fixed-variant": "#00586c",
+                            "on-tertiary-fixed-variant": "#780021",
+                            "on-primary-fixed-variant": "#665500",
+                            "surface-tint": "#ffe792",
+                            "surface-container-highest": "#192540",
+                            background: "#060e20",
+                            "on-background": "#dee5ff",
+                            "tertiary-fixed-dim": "#ff7986",
+                            "surface-variant": "#192540",
+                            "surface-dim": "#060e20",
+                            "outline-variant": "#40485d",
+                            "primary-fixed": "#ffd709",
+                            "primary-dim": "#efc900",
+                            "on-secondary-container": "#eefaff",
+                            secondary: "#00d2fd",
+                            "on-surface-variant": "#a3aac4",
+                            "surface-container-low": "#091328",
+                            "primary-fixed-dim": "#efc900",
+                            "surface-container-high": "#141f38",
+                            "inverse-surface": "#faf8ff",
+                            tertiary: "#ff6f7e",
+                            "secondary-fixed-dim": "#1cd5ff",
+                            "on-error": "#490006",
+                            primary: "#ffe792",
+                            error: "#ff716c",
+                            "on-surface": "#dee5ff",
+                            "tertiary-container": "#fc4563",
+                            outline: "#6d758c",
+                            "on-error-container": "#ffa8a3",
+                            "on-tertiary-fixed": "#39000b",
+                            "surface-container-lowest": "#000000",
+                            "tertiary-fixed": "#ff9099",
+                            "on-tertiary": "#490010",
+                            "tertiary-dim": "#ff6f7e",
+                            "surface-container": "#0f1930",
+                            "secondary-dim": "#00c3eb",
+                            "error-container": "#9f0519",
+                            "on-tertiary-container": "#100001",
+                            "surface-bright": "#1f2b49",
+                            "on-primary": "#655400",
+                            "inverse-primary": "#705e00",
+                            "on-primary-fixed": "#453900",
+                            "on-secondary": "#004352",
+                            "error-dim": "#d7383b",
+                            "secondary-fixed": "#79dfff",
+                            surface: "#060e20",
+                            "on-secondary-fixed": "#003a47",
+                            "on-primary-container": "#5b4b00",
+                            "primary-container": "#ffd709",
+                        },
+                        fontFamily: {
+                            headline: ["Space Grotesk"],
+                            body: ["Manrope"],
+                            label: ["Manrope"],
+                        },
+                        borderRadius: {
+                            DEFAULT: "0.25rem",
+                            lg: "0.5rem",
+                            xl: "0.75rem",
+                            full: "9999px",
+                        },
+                    },
+                },
+            };
+        </script>
+        <style>
+            .material-symbols-outlined {
+                font-variation-settings:
+                    "FILL" 0,
+                    "wght" 400,
+                    "GRAD" 0,
+                    "opsz" 24;
+            }
+            .clipped-corner {
+                clip-path: polygon(
+                    10% 0,
+                    100% 0,
+                    100% 70%,
+                    90% 100%,
+                    0 100%,
+                    0 30%
+                );
+            }
+            .hero-glow {
+                box-shadow: 0 0 60px -15px rgba(0, 212, 255, 0.4);
+            }
+            .gold-gradient-bg {
+                background: linear-gradient(135deg, #ffe792 0%, #ffd709 100%);
+            }
+        </style>
+    </head>
+    <body
+        class="bg-background text-on-background font-body selection:bg-secondary/30"
+    >
+        <!-- TopNavBar -->
+        <header
+            class="bg-slate-950/60 backdrop-blur-xl docked full-width top-0 sticky z-50 shadow-[0_4px_20px_-2px_rgba(0,212,255,0.15)]"
+        >
+            <div
+                class="flex justify-between items-center w-full px-8 py-4 max-w-[1920px] mx-auto"
+            >
+                <div class="flex items-center gap-8">
+                    <a
+                        class="text-2xl font-black italic text-transparent bg-clip-text bg-gradient-to-br from-amber-200 to-yellow-500 font-['Space_Grotesk'] tracking-tighter uppercase"
+                        href="index.html"
+                        >KINETIC AEGIS</a
+                    >
+                    <nav class="hidden md:flex items-center gap-6">
+                        <a
+                            class="text-slate-400 hover:text-amber-200 transition-colors font-['Space_Grotesk'] tracking-tighter uppercase font-bold"
+                            href="#"
+                            >Arena</a
+                        >
+                        <a
+                            class="text-slate-400 hover:text-amber-200 transition-colors font-['Space_Grotesk'] tracking-tighter uppercase font-bold"
+                            href="#"
+                            >Vault</a
+                        >
+                        <a
+                            class="text-slate-400 hover:text-amber-200 transition-colors font-['Space_Grotesk'] tracking-tighter uppercase font-bold"
+                            href="#"
+                            >Market</a
+                        >
+                    </nav>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button
+                        class="material-symbols-outlined text-slate-400 hover:text-amber-200 transition-colors p-2 hover:bg-white/5 active:scale-95 duration-200 ease-out"
+                        data-icon="notifications"
+                    >
+                        notifications
+                    </button>
+                    <button
+                        class="material-symbols-outlined text-slate-400 hover:text-amber-200 transition-colors p-2 hover:bg-white/5 active:scale-95 duration-200 ease-out"
+                        data-icon="account_circle"
+                    >
+                        account_circle
+                    </button>
+                </div>
+            </div>
+        </header>
+        <main class="relative min-h-screen">
+            <!-- Hero Detail Section -->
+            <section
+                class="relative w-full h-[716px] flex items-end overflow-hidden"
+            >
+                <div class="absolute inset-0 z-0">
+                    <img
+                        class="w-full h-full object-cover opacity-60 scale-105"
+                        data-alt="Cinematic wide shot of a legendary futuristic warrior in neon blue and gold armor, dramatic lighting with sparks and ethereal energy"
+                        src="https://lienquan.garena.vn/wp-content/uploads/2024/05/3ed4166b122119a4a0f23bb1069e0e456594e6280fd0a1.jpg"
+                        id="image"
+                    />
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent"
+                    ></div>
+                </div>
+                <div
+                    class="container mx-auto px-8 pb-16 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-end"
+                >
+                    <div class="lg:col-span-8">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span
+                                class="bg-tertiary-container text-on-tertiary-container px-3 py-1 rounded-full text-xs font-black uppercase tracking-widest"
+                                id="rarity1"
+                                >Legendary Tier</span
+                            >
+                            <div class="flex items-center gap-1 text-secondary">
+                                <span
+                                    class="material-symbols-outlined text-sm"
+                                    data-icon="verified"
+                                    style="
+                                        font-variation-settings: &quot;FILL&quot;
+                                            1;
+                                    "
+                                    >verified</span
+                                >
+                                <span
+                                    class="text-xs font-bold uppercase tracking-wider"
+                                    >Verified Account</span
+                                >
+                            </div>
+                        </div>
+                        <h1
+                            class="font-headline text-5xl md:text-7xl font-bold tracking-tighter text-on-background mb-4 uppercase"
+                            id="name"
+                        >
+                            Nakroth thứ nguyên vệ thần
+                        </h1>
+                        <p
+                            class="text-on-surface-variant max-w-2xl text-lg mb-8 leading-relaxed"
+                            id="intro"
+                        >
+                            The ultimate collection for competitive mastery.
+                            Featuring the complete Nakroth cyber-skin set and
+                            ultra-rare seasonal rewards. Built for the gods of
+                            the Arena.
+                        </p>
+                        <!-- Quick Stats -->
+                        <div class="flex flex-wrap gap-8">
+                            <div class="flex flex-col">
+                                <span
+                                    class="text-slate-500 font-label text-xs uppercase tracking-widest mb-1"
+                                    >Current Rank</span
+                                >
+                                <span
+                                    class="text-secondary font-headline text-3xl uppercase font-bold"
+                                    id="rarity2"
+                                    >MYTHIC</span
+                                >
+                            </div>
+                            <div class="flex flex-col">
+                                <span
+                                    class="text-slate-500 font-label text-xs uppercase tracking-widest mb-1"
+                                    >Win Rate</span
+                                >
+                                <span
+                                    class="text-primary font-headline text-3xl font-bold"
+                                    >78.4%</span
+                                >
+                            </div>
+                            <div class="flex flex-col">
+                                <span
+                                    class="text-slate-500 font-label text-xs uppercase tracking-widest mb-1"
+                                    >Player Level</span
+                                >
+                                <span
+                                    class="text-on-background font-headline text-3xl font-bold"
+                                    >LVL 30</span
+                                >
+                            </div>
+                        </div>
+                        <div class="flex gap-5">
+                            <a
+                                href="edit.html"
+                                class="w-64 py-3 mt-5 gold-gradient-bg text-on-primary-fixed font-headline font-black uppercase tracking-widest text-lg clipped-corner active:scale-[0.98] transition-all flex items-center justify-center gap-3"
+                                id="edit-btn"
+                            >
+                                <span
+                                    class="material-symbols-outlined"
+                                    data-icon="edit_square"
+                                    >edit_square</span
+                                >
+                                Chỉnh sửa
+                            </a>
+                            <button
+                                class="w-64 py-3 mt-5 bg-red-500 text-white text-on-primary-fixed font-headline font-black uppercase tracking-widest text-lg clipped-corner active:scale-[0.98] transition-all flex items-center justify-center gap-3"
+                                id="delete-btn"
+                            >
+                                <span
+                                    class="material-symbols-outlined"
+                                    data-icon="delete"
+                                    >delete</span
+                                >
+                                Xóa
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Content Grid -->
+            <section
+                class="container mx-auto px-8 py-20 grid grid-cols-1 lg:grid-cols-12 gap-12"
+            >
+                <!-- Main Content Area -->
+                <div class="lg:col-span-8 space-y-16">
+                    <!-- Inventory Highlights: Main Skins -->
+                    <div>
+                        <div class="flex items-center justify-between mb-8">
+                            <h3
+                                class="font-headline text-2xl font-bold uppercase tracking-tight flex items-center gap-3"
+                            >
+                                <span
+                                    class="w-8 h-1 bg-secondary inline-block"
+                                ></span>
+                                Main Skins Collection
+                            </h3>
+                            <span class="text-slate-500 text-sm font-label"
+                                >12 Premium Skins</span
+                            >
+                        </div>
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+                            <!-- Skin Card 1 -->
+                            <div
+                                class="bg-surface-container-low rounded-xl overflow-hidden group hover:shadow-[0_0_20px_rgba(0,212,255,0.15)] transition-all duration-300"
+                            >
+                                <div
+                                    class="aspect-[3/4] overflow-hidden relative"
+                                >
+                                    <img
+                                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                        data-alt="Digital art of a legendary gaming character skin with glowing neon highlights and intricate armor detail"
+                                        src="https://lienquan.garena.vn/wp-content/uploads/2024/05/17408.jpg"
+                                    />
+                                    <div
+                                        class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black to-transparent"
+                                    >
+                                        <span
+                                            class="text-secondary font-headline font-bold text-sm tracking-tighter uppercase"
+                                            >Stuart Siêu trùm phản diện</span
+                                        >
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Skin Card 2 -->
+                            <div
+                                class="bg-surface-container-low rounded-xl overflow-hidden group hover:shadow-[0_0_20px_rgba(0,212,255,0.15)] transition-all duration-300"
+                            >
+                                <div
+                                    class="aspect-[3/4] overflow-hidden relative"
+                                >
+                                    <img
+                                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                        data-alt="Abstract vibrant gaming skin texture with gold and violet flowing patterns"
+                                        src="https://lienquan.garena.vn/wp-content/uploads/2024/05/1109d7bdf77baf0db232abf75ff311ff6597b5c8b88f41.jpg"
+                                        id="image2"
+                                    />
+                                    <div
+                                        class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black to-transparent"
+                                    >
+                                        <span
+                                            class="text-primary font-headline font-bold text-sm tracking-tighter uppercase"
+                                        >
+                                            Allain Tuyết sơn song kiếm</span
+                                        >
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Skin Card 3 -->
+                            <div
+                                class="bg-surface-container-low rounded-xl overflow-hidden group hover:shadow-[0_0_20px_rgba(0,212,255,0.15)] transition-all duration-300"
+                            >
+                                <div
+                                    class="aspect-[3/4] overflow-hidden relative"
+                                >
+                                    <img
+                                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                        data-alt="Intense close-up of a fantasy character's glowing eye and helmet with electric blue sparks"
+                                        src="https://lienquan.garena.vn/wp-content/uploads/2024/05/161ba6e5aebd3e834e17d3c8ad8323e06603970536e021.jpg"
+                                        id="image3"
+                                    />
+                                    <div
+                                        class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black to-transparent"
+                                    >
+                                        <span
+                                            class="text-tertiary font-headline font-bold text-sm tracking-tighter uppercase"
+                                        >
+                                            Bijan Kình thiên Long Kỵ</span
+                                        >
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Rare Heroes Grid -->
+                    <div class="bg-surface-container-low p-8 rounded-2xl">
+                        <h3
+                            class="font-headline text-2xl font-bold uppercase tracking-tight mb-8 flex items-center gap-3"
+                        >
+                            <span
+                                class="w-8 h-1 bg-primary inline-block"
+                            ></span>
+                            Rare Hero Unlocks
+                        </h3>
+                        <div class="grid grid-cols-4 md:grid-cols-6 gap-4">
+                            <!-- Hero Icon Loop -->
+                            <div class="flex flex-col items-center gap-2">
+                                <div
+                                    class="w-16 h-16 rounded-full border-2 border-secondary/30 p-1"
+                                >
+                                    <div
+                                        class="w-full h-full rounded-full bg-surface-container-highest overflow-hidden"
+                                    >
+                                        <img
+                                            class="w-full h-full object-cover"
+                                            data-alt="Stylized portrait icon of a fantasy rogue hero"
+                                            src="https://i.pinimg.com/736x/e4/74/9a/e4749a6b487ffef9249c745392220eec.jpg"
+                                        />
+                                    </div>
+                                </div>
+                                <span
+                                    class="text-[10px] font-bold uppercase tracking-tighter text-slate-400"
+                                    >Hayate tu di thánh đế</span
+                                >
+                            </div>
+                            <div class="flex flex-col items-center gap-2">
+                                <div
+                                    class="w-16 h-16 rounded-full border-2 border-primary/30 p-1"
+                                >
+                                    <div
+                                        class="w-full h-full rounded-full bg-surface-container-highest overflow-hidden"
+                                    >
+                                        <img
+                                            class="w-full h-full object-cover"
+                                            data-alt="Portrait of a armored knight hero character icon"
+                                            src="data:image/jpeg;base64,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"
+                                        />
+                                    </div>
+                                </div>
+                                <span
+                                    class="text-[10px] font-bold uppercase tracking-tighter text-slate-400"
+                                    >Valhein</span
+                                >
+                            </div>
+                            <div
+                                class="flex flex-col items-center gap-2 opacity-50"
+                            >
+                                <div
+                                    class="w-16 h-16 rounded-full border-2 border-outline-variant p-1"
+                                >
+                                    <div
+                                        class="w-full h-full rounded-full bg-surface-container-highest overflow-hidden flex items-center justify-center"
+                                    >
+                                        <span
+                                            class="material-symbols-outlined text-slate-600"
+                                            data-icon="lock"
+                                            >lock</span
+                                        >
+                                    </div>
+                                </div>
+                                <span
+                                    class="text-[10px] font-bold uppercase tracking-tighter text-slate-500"
+                                    >Locked</span
+                                >
+                            </div>
+                            <!-- ... more icons ... -->
+                        </div>
+                    </div>
+                </div>
+                <!-- Sticky Purchase Panel -->
+                <div class="lg:col-span-4">
+                    <div class="sticky top-28 space-y-6">
+                        <!-- Main Card -->
+                        <div
+                            class="bg-surface-container-high p-8 rounded-2xl shadow-xl relative overflow-hidden group"
+                        >
+                            <!-- Decorative Neon Line -->
+                            <div
+                                class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-secondary to-transparent"
+                            ></div>
+                            <div class="flex justify-between items-start mb-6">
+                                <div>
+                                    <span
+                                        class="text-slate-500 font-label text-xs uppercase tracking-widest mb-1 block"
+                                        >Account ID</span
+                                    >
+                                    <h4
+                                        class="font-headline font-bold text-on-background"
+                                    >
+                                        #AEGIS-8892-KR
+                                    </h4>
+                                </div>
+                                <div
+                                    class="bg-secondary/10 text-secondary p-2 rounded-lg"
+                                >
+                                    <span
+                                        class="material-symbols-outlined"
+                                        data-icon="shield_with_heart"
+                                        style="
+                                            font-variation-settings: &quot;FILL&quot;
+                                                1;
+                                        "
+                                        >shield_with_heart</span
+                                    >
+                                </div>
+                            </div>
+                            <div class="mb-8">
+                                <span
+                                    class="text-slate-500 font-label text-xs uppercase tracking-widest mb-1 block"
+                                    >Premium Price</span
+                                >
+                                <div class="flex items-baseline gap-2">
+                                    <span
+                                        class="text-4xl font-headline font-black text-primary"
+                                        id="price"
+                                        >1.500.000</span
+                                    >
+                                    <span class="text-primary font-bold"
+                                        >đ</span
+                                    >
+                                </div>
+                            </div>
+                            <button
+                                class="w-full py-5 gold-gradient-bg text-on-primary-fixed font-headline font-black uppercase tracking-widest text-lg clipped-corner active:scale-[0.98] transition-all flex items-center justify-center gap-3"
+                            >
+                                <span
+                                    class="material-symbols-outlined"
+                                    data-icon="shopping_cart"
+                                    >shopping_cart</span
+                                >
+                                Buy Now
+                            </button>
+                            <div class="mt-8 space-y-4">
+                                <div
+                                    class="flex items-center gap-3 text-sm text-on-surface-variant"
+                                >
+                                    <span
+                                        class="material-symbols-outlined text-secondary text-base"
+                                        data-icon="bolt"
+                                        >bolt</span
+                                    >
+                                    Instant account delivery to email
+                                </div>
+                                <div
+                                    class="flex items-center gap-3 text-sm text-on-surface-variant"
+                                >
+                                    <span
+                                        class="material-symbols-outlined text-secondary text-base"
+                                        data-icon="history_edu"
+                                        >history_edu</span
+                                    >
+                                    Full account transfer documents
+                                </div>
+                                <div
+                                    class="flex items-center gap-3 text-sm text-on-surface-variant"
+                                >
+                                    <span
+                                        class="material-symbols-outlined text-secondary text-base"
+                                        data-icon="support_agent"
+                                        >support_agent</span
+                                    >
+                                    24/7 dedicated support priority
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Trust Card -->
+                        <div
+                            class="bg-slate-900/40 p-6 rounded-xl border border-white/5 flex items-center gap-4"
+                        >
+                            <div class="flex -space-x-3">
+                                <div
+                                    class="w-10 h-10 rounded-full border-2 border-background bg-slate-800 flex items-center justify-center overflow-hidden"
+                                >
+                                    <img
+                                        class="w-full h-full object-cover"
+                                        data-alt="Customer avatar"
+                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCvs4OC-m2HMpT9EM0IcSKqsj37M8_U4oblpaKpkFJQLSL6AGogpXuQIKX6XebyD_WCmef7HHTJh-_ovKmhv21i3oWPD3WKGurDe3zFRdCAYy6xcCjMJDMeMzsvIWUi8t1bgbVdqm2EJESu9P7nNJlQA70CWSAq0for7O-cqCf0PliUOoreOkxxy-Xg-9wNHrxt5MoTbqDmQx7vhXrWOPeTPOffKgOFljQCop4AWNGQWWJmrtVqRhSwmMEw-ljZcVjKVbkJIpnxA0"
+                                    />
+                                </div>
+                                <div
+                                    class="w-10 h-10 rounded-full border-2 border-background bg-slate-800 flex items-center justify-center overflow-hidden"
+                                >
+                                    <img
+                                        class="w-full h-full object-cover"
+                                        data-alt="Customer avatar"
+                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZNZptWXpDwWEHW6ugVhHNsssjpZu0oYvyTaF24sI4OpdHnjlxgbw7GMdr30Z0esCPWdrtW1AUesdMQxYL-dA_KbQe9RYEJCRbgDMmqJxds6YMn3fTLzOrYKJfehcmB0dZXVwbUN-_GOlD9ibTz3zBg5auIhe2CnHa4mFVJLiYwmQllADAJ10rp75G4mgaI8y89uKzrWvIX5EAIUO4CcHh5dzC1NFD-5DScHu3GZQASh4i-ZVx-XozeVYix0jK4vD1vLaffDOtfBk"
+                                    />
+                                </div>
+                                <div
+                                    class="w-10 h-10 rounded-full border-2 border-background bg-slate-800 flex items-center justify-center overflow-hidden"
+                                >
+                                    <img
+                                        class="w-full h-full object-cover"
+                                        data-alt="Customer avatar"
+                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBt5sXQCQ_48E44UuePDqgG27wZp8PYM9Yk-eeA5OlV5D9u6aUix6dihgA0G7Sc4mWx29IpRLwZCqnEG8174ugV9vqCjJBr37twq_CGROqRLCQQz3DVe5JjmC-_Tr5qjSsX0O0LHfLfTrtM_q5n-1EE2m_yh-P3oOKYZSs3lM0FCzyBOKcGrmb5iV_FTCpdSkBVJqUBr7eGPL8B4IAeCeHFS9XeHucOHUYatOn8lYfJOkl-fSn_HhVg9qOAsiZLDrFJdfwGlm1_NT0"
+                                    />
+                                </div>
+                            </div>
+                            <div>
+                                <p
+                                    class="text-xs text-on-surface uppercase font-black tracking-widest"
+                                >
+                                    140+ SUCCESSFUL TRADES
+                                </p>
+                                <p class="text-[10px] text-slate-500 uppercase">
+                                    Trusted by the community
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <!-- Footer -->
+        <footer class="bg-slate-950 w-full mt-auto border-t border-white/5">
+            <div
+                class="flex flex-col md:flex-row justify-between items-center w-full px-12 py-8 gap-6 max-w-[1920px] mx-auto"
+            >
+                <div
+                    class="text-slate-500 font-['Manrope'] text-xs tracking-widest uppercase"
+                >
+                    © 2024 KINETIC AEGIS. ALL RIGHTS RESERVED. ARMOR UP.
+                </div>
+                <div class="flex flex-wrap justify-center gap-8">
+                    <a
+                        class="text-slate-500 hover:text-cyan-400 transition-colors font-['Manrope'] text-xs tracking-widest uppercase"
+                        href="#"
+                        >Legal</a
+                    >
+                    <a
+                        class="text-slate-500 hover:text-cyan-400 transition-colors font-['Manrope'] text-xs tracking-widest uppercase"
+                        href="#"
+                        >Support</a
+                    >
+                    <a
+                        class="text-slate-500 hover:text-cyan-400 transition-colors font-['Manrope'] text-xs tracking-widest uppercase"
+                        href="#"
+                        >Terms of Service</a
+                    >
+                    <a
+                        class="text-slate-500 hover:text-cyan-400 transition-colors font-['Manrope'] text-xs tracking-widest uppercase"
+                        href="#"
+                        >Privacy Policy</a
+                    >
+                </div>
+            </div>
+        </footer>
+
+        <!-- Firebase SDK -->
+        <script
+            defer
+            src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"
+        ></script>
+        <script
+            defer
+            src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"
+        ></script>
+        <script
+            defer
+            src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"
+        ></script>
+        <!-- Link config -->
+        <script defer src="./firebase.config.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+        <script defer src="./js/render-detail-product.js"></script>
+    </body>
+</html>

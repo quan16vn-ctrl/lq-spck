@@ -1,0 +1,504 @@
+<!doctype html>
+
+<html class="dark" lang="vi">
+    <head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+        <title>KINETIC AEGIS | Arena of Valor Account Shop</title>
+        <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600;700;800&amp;display=swap"
+            rel="stylesheet"
+        />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+            rel="stylesheet"
+        />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+            rel="stylesheet"
+        />
+        <script id="tailwind-config">
+            tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        colors: {
+                            "surface-container-low": "#091328",
+                            "inverse-surface": "#faf8ff",
+                            "surface-bright": "#1f2b49",
+                            "surface-container-highest": "#192540",
+                            "on-background": "#dee5ff",
+                            "on-tertiary": "#490010",
+                            "error-dim": "#d7383b",
+                            "on-primary-container": "#5b4b00",
+                            "on-error": "#490006",
+                            "secondary-fixed-dim": "#1cd5ff",
+                            "primary-fixed": "#ffd709",
+                            "on-tertiary-fixed-variant": "#780021",
+                            "on-primary-fixed-variant": "#665500",
+                            "tertiary-fixed-dim": "#ff7986",
+                            "on-primary-fixed": "#453900",
+                            "surface-container": "#0f1930",
+                            "tertiary-dim": "#ff6f7e",
+                            "surface-dim": "#060e20",
+                            "primary-dim": "#efc900",
+                            "tertiary-container": "#fc4563",
+                            "primary-fixed-dim": "#efc900",
+                            "on-secondary": "#004352",
+                            "on-tertiary-fixed": "#39000b",
+                            "on-surface-variant": "#a3aac4",
+                            "on-secondary-fixed-variant": "#00586c",
+                            "on-error-container": "#ffa8a3",
+                            "secondary-dim": "#00c3eb",
+                            tertiary: "#ff6f7e",
+                            "on-surface": "#dee5ff",
+                            background: "#060e20",
+                            secondary: "#00d2fd",
+                            "on-secondary-container": "#eefaff",
+                            "surface-variant": "#192540",
+                            error: "#ff716c",
+                            "error-container": "#9f0519",
+                            "surface-tint": "#ffe792",
+                            "tertiary-fixed": "#ff9099",
+                            "secondary-fixed": "#79dfff",
+                            "primary-container": "#ffd709",
+                            "surface-container-high": "#141f38",
+                            "inverse-primary": "#705e00",
+                            "outline-variant": "#40485d",
+                            surface: "#060e20",
+                            "surface-container-lowest": "#000000",
+                            "on-secondary-fixed": "#003a47",
+                            "on-tertiary-container": "#100001",
+                            "secondary-container": "#00677e",
+                            "inverse-on-surface": "#4d556b",
+                            primary: "#ffe792",
+                            outline: "#6d758c",
+                            "on-primary": "#655400",
+                        },
+                        fontFamily: {
+                            headline: ["Space Grotesk"],
+                            body: ["Manrope"],
+                            label: ["Manrope"],
+                        },
+                        borderRadius: {
+                            DEFAULT: "0.25rem",
+                            lg: "0.5rem",
+                            xl: "0.75rem",
+                            full: "9999px",
+                        },
+                    },
+                },
+            };
+        </script>
+        <style>
+            .material-symbols-outlined {
+                font-variation-settings:
+                    "FILL" 0,
+                    "wght" 400,
+                    "GRAD" 0,
+                    "opsz" 24;
+            }
+            .hero-clip {
+                clip-path: polygon(0 0, 100% 0, 95% 100%, 0% 100%);
+            }
+            .card-clip {
+                clip-path: polygon(0 0, 100% 0, 100% 90%, 90% 100%, 0 100%);
+            }
+            .glow-hover:hover {
+                box-shadow: 0 0 20px rgba(0, 210, 253, 0.4);
+            }
+            .gold-glow {
+                box-shadow: 0 0 15px rgba(255, 231, 146, 0.3);
+            }
+        </style>
+        <style>
+            @keyframes spin-to-win {
+                from {
+                    transform: rotate(0deg);
+                }
+                to {
+                    transform: rotate(var(--end-rotation));
+                }
+            }
+            .spinning {
+                animation: spin-to-win 4s cubic-bezier(0.15, 0, 0.15, 1)
+                    forwards;
+            }
+            #lucky-wheel-container {
+                transition: transform 4s cubic-bezier(0.15, 0, 0.15, 1);
+            }
+            .modal-active {
+                display: flex !important;
+                animation: fadeIn 0.3s ease-out;
+            }
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                    transform: scale(0.9);
+                }
+                to {
+                    opacity: 1;
+                    transform: scale(1);
+                }
+            }
+        </style>
+    </head>
+    <body
+        class="bg-background text-on-background font-body selection:bg-secondary/30"
+    >
+        <!-- Top Navigation Bar -->
+        <nav
+            class="fixed top-0 w-full z-50 bg-slate-950/60 backdrop-blur-xl border-b border-white/10 shadow-[0_10px_15px_-3px_rgba(0,212,255,0.2)]"
+        >
+            <div
+                class="flex justify-between items-center h-20 px-8 max-w-screen-2xl mx-auto"
+            >
+                <div
+                    class="text-2xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-yellow-200 to-yellow-500 font-headline uppercase"
+                >
+                    <a href="index.html"> KINETIC AEGIS </a>
+                </div>
+                <div
+                    class="hidden md:flex space-x-8 font-headline uppercase tracking-widest text-sm"
+                >
+                    <a
+                        class="text-yellow-400 border-b-2 border-yellow-400 pb-1"
+                        href="#"
+                        >Home</a
+                    >
+                    <a
+                        class="text-slate-400 hover:text-cyan-300 transition-colors"
+                        href="#"
+                        >Top-up</a
+                    >
+                    <a
+                        class="text-slate-400 hover:text-cyan-300 transition-colors"
+                        href="#"
+                        >Boosting</a
+                    >
+                    <a
+                        class="text-slate-400 hover:text-cyan-300 transition-colors"
+                        href="wow.html"
+                        >Spin</a
+                    >
+                    <a
+                        class="text-slate-400 hover:text-cyan-300 transition-colors"
+                        href="#"
+                        >News</a
+                    >
+                </div>
+                <div class="flex items-center gap-4">
+                    <a href="login2.html">
+                        <button
+                            class="px-6 py-2 rounded-sm border border-secondary text-secondary font-bold hover:bg-secondary/10 transition-all scale-95 active:scale-90"
+                        >
+                            Login
+                        </button>
+                    </a>
+                    <a href="logup.html">
+                        <button
+                            class="px-6 py-2 rounded-sm bg-gradient-to-r from-yellow-200 to-yellow-500 text-on-primary-fixed font-black uppercase tracking-tighter shadow-lg hover:shadow-yellow-500/20 transition-all scale-95 active:scale-90"
+                        >
+                            Register
+                        </button>
+                    </a>
+                </div>
+            </div>
+        </nav>
+        <!-- Main Content Canvas -->
+        <main class="flex-1 mt-28 bg-surface">
+            <div class="max-w-4xl mx-auto">
+                <!-- Header Branding -->
+                <div class="mb-12">
+                    <h1
+                        class="font-headline font-bold text-5xl md:text-6xl text-on-surface tracking-tighter mb-2"
+                    >
+                        CHAMPION
+                        <span
+                            class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary"
+                            >FORGE</span
+                        >
+                    </h1>
+                    <p
+                        class="text-on-surface-variant font-body text-lg max-w-xl"
+                    >
+                        Infuse digital matter with legendary soul. Construct
+                        your hero for the Nexus battlefield.
+                    </p>
+                </div>
+                <!-- Main Forge Card -->
+                <div
+                    class="glass-panel rounded-xl p-8 shadow-2xl shadow-cyan-900/20 relative overflow-hidden"
+                >
+                    <!-- Subtle Light Leak -->
+                    <div
+                        class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-secondary to-transparent opacity-50"
+                    ></div>
+                    <form
+                        class="grid grid-cols-1 md:grid-cols-2 gap-10"
+                        id="create-form"
+                    >
+                        <!-- Left Column: Identity & Lore -->
+                        <div class="space-y-8">
+                            <!-- Name Input -->
+                            <div class="group">
+                                <label
+                                    class="block text-secondary text-xs font-bold tracking-[0.2em] uppercase mb-3"
+                                    >Champion Name</label
+                                >
+                                <div class="relative">
+                                    <span
+                                        class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline-variant group-focus-within:text-secondary transition-colors"
+                                        data-icon="badge"
+                                        >badge</span
+                                    >
+                                    <input
+                                        class="w-full bg-surface-container-highest border-0 border-b-2 border-outline-variant focus:border-secondary focus:ring-0 pl-12 pr-4 py-4 text-on-surface font-headline placeholder:text-outline-variant transition-all rounded-t-lg"
+                                        placeholder="Enter Hero Moniker..."
+                                        type="text"
+                                        name="name"
+                                    />
+                                </div>
+                            </div>
+                            <!-- Lore Input -->
+                            <div class="group">
+                                <label
+                                    class="block text-secondary text-xs font-bold tracking-[0.2em] uppercase mb-3"
+                                    >Intro / Lore</label
+                                >
+                                <textarea
+                                    class="w-full bg-surface-container-highest border-0 border-b-2 border-outline-variant focus:border-secondary focus:ring-0 p-4 text-on-surface font-body placeholder:text-outline-variant transition-all rounded-t-lg"
+                                    placeholder="Describe the origin of your champion..."
+                                    rows="5"
+                                    name="intro"
+                                ></textarea>
+                            </div>
+                            <!-- Pricing -->
+                            <div class="group">
+                                <label
+                                    class="block text-secondary text-xs font-bold tracking-[0.2em] uppercase mb-3"
+                                    >Price</label
+                                >
+                                <div class="relative flex-1">
+                                    <span
+                                        class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-primary-fixed"
+                                        data-icon="payments"
+                                        >payments</span
+                                    >
+                                    <input
+                                        class="w-full bg-surface-container-highest border-0 border-b-2 border-outline-variant focus:border-secondary focus:ring-0 pl-12 pr-4 py-4 text-on-surface font-headline transition-all rounded-t-lg"
+                                        placeholder="5000"
+                                        type="number"
+                                        name="price"
+                                    />
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Right Column: Visuals & Rarity -->
+                        <div class="space-y-8">
+                            <!-- Image Deployment Area -->
+                            <div>
+                                <label
+                                    class="block text-secondary text-xs font-bold tracking-[0.2em] uppercase mb-3"
+                                    >Image Deployment</label
+                                >
+                                <textarea
+                                    class="w-full bg-surface-container-highest border-0 border-b-2 border-outline-variant focus:border-secondary focus:ring-0 p-4 text-on-surface font-body placeholder:text-outline-variant transition-all rounded-t-lg"
+                                    placeholder="Paste image URL here..."
+                                    rows="5"
+                                    name="image"
+                                ></textarea>
+                            </div>
+                            <!-- Rarity Grid -->
+                            <div>
+                                <label
+                                    class="block text-secondary text-xs font-bold tracking-[0.2em] uppercase mb-3"
+                                    >Rarity Grade</label
+                                >
+                                <div class="grid grid-cols-2 gap-3">
+                                    <label class="relative cursor-pointer">
+                                        <input
+                                            class="peer sr-only"
+                                            name="rarity"
+                                            type="radio"
+                                            value="mythic"
+                                        />
+                                        <div
+                                            class="p-4 bg-surface-container border border-outline-variant peer-checked:border-tertiary-container peer-checked:bg-tertiary-container/10 rounded-lg text-center transition-all"
+                                        >
+                                            <span
+                                                class="text-tertiary text-[10px] font-black uppercase tracking-widest block mb-1"
+                                                >Mythic</span
+                                            >
+                                            <div
+                                                class="w-full h-1 bg-tertiary/20 rounded-full overflow-hidden"
+                                            >
+                                                <div
+                                                    class="w-full h-full bg-tertiary"
+                                                ></div>
+                                            </div>
+                                        </div>
+                                    </label>
+                                    <label class="relative cursor-pointer">
+                                        <input
+                                            checked=""
+                                            class="peer sr-only"
+                                            name="rarity"
+                                            type="radio"
+                                            value="legendary"
+                                        />
+                                        <div
+                                            class="p-4 bg-surface-container border border-outline-variant peer-checked:border-primary-fixed peer-checked:bg-primary-fixed/10 rounded-lg text-center transition-all"
+                                        >
+                                            <span
+                                                class="text-primary-fixed text-[10px] font-black uppercase tracking-widest block mb-1"
+                                                >Legendary</span
+                                            >
+                                            <div
+                                                class="w-full h-1 bg-primary-fixed/20 rounded-full overflow-hidden"
+                                            >
+                                                <div
+                                                    class="w-3/4 h-full bg-primary-fixed"
+                                                ></div>
+                                            </div>
+                                        </div>
+                                    </label>
+                                    <label class="relative cursor-pointer">
+                                        <input
+                                            class="peer sr-only"
+                                            name="rarity"
+                                            type="radio"
+                                            value="epic"
+                                        />
+                                        <div
+                                            class="p-4 bg-surface-container border border-outline-variant peer-checked:border-secondary peer-checked:bg-secondary/10 rounded-lg text-center transition-all"
+                                        >
+                                            <span
+                                                class="text-secondary text-[10px] font-black uppercase tracking-widest block mb-1"
+                                                >Epic</span
+                                            >
+                                            <div
+                                                class="w-full h-1 bg-secondary/20 rounded-full overflow-hidden"
+                                            >
+                                                <div
+                                                    class="w-1/2 h-full bg-secondary"
+                                                ></div>
+                                            </div>
+                                        </div>
+                                    </label>
+                                    <label class="relative cursor-pointer">
+                                        <input
+                                            class="peer sr-only"
+                                            name="rarity"
+                                            type="radio"
+                                            value="rare"
+                                        />
+                                        <div
+                                            class="p-4 bg-surface-container border border-outline-variant peer-checked:border-outline peer-checked:bg-outline/10 rounded-lg text-center transition-all"
+                                        >
+                                            <span
+                                                class="text-outline text-[10px] font-black uppercase tracking-widest block mb-1"
+                                                >Rare</span
+                                            >
+                                            <div
+                                                class="w-full h-1 bg-outline/20 rounded-full overflow-hidden"
+                                            >
+                                                <div
+                                                    class="w-1/4 h-full bg-outline"
+                                                ></div>
+                                            </div>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Footer CTA -->
+                        <div
+                            class="md:col-span-2 pt-8 flex flex-col md:flex-row items-center justify-between gap-6"
+                        >
+                            <div class="flex items-center gap-3">
+                                <span
+                                    class="material-symbols-outlined text-secondary"
+                                    data-icon="info"
+                                    >info</span
+                                >
+                                <p class="text-outline text-xs max-w-xs">
+                                    Deployment requires a valid architect
+                                    license. All heroes are subject to Nexus
+                                    balancing protocols.
+                                </p>
+                            </div>
+                            <button
+                                class="group relative w-full md:w-auto px-12 py-4 bg-primary-fixed text-on-primary-fixed font-black text-lg tracking-widest clipped-corner hover:scale-105 active:scale-95 transition-all shadow-[0_0_30px_rgba(255,215,9,0.3)]"
+                                type="submit"
+                            >
+                                <span class="relative z-10"
+                                    >ACTIVATE CHAMPION</span
+                                >
+                                <div
+                                    class="absolute inset-0 bg-white opacity-0 group-hover:opacity-20 transition-opacity"
+                                ></div>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <!-- Secondary Info Section (Editorial Style) -->
+                <div class="mt-20 grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="p-6 border-l-2 border-secondary/20">
+                        <h4 class="font-headline font-bold text-secondary mb-2">
+                            NEURAL INTEGRATION
+                        </h4>
+                        <p
+                            class="text-on-surface-variant text-sm leading-relaxed"
+                        >
+                            Champions are forged using neural-link technology,
+                            ensuring complete synchronization with the master's
+                            intent.
+                        </p>
+                    </div>
+                    <div class="p-6 border-l-2 border-primary/20">
+                        <h4 class="font-headline font-bold text-primary mb-2">
+                            GOLDEN PROTOCOL
+                        </h4>
+                        <p
+                            class="text-on-surface-variant text-sm leading-relaxed"
+                        >
+                            Each hero's rarity determines their unique passive
+                            abilities and aesthetic flourishes in the arena.
+                        </p>
+                    </div>
+                    <div class="p-6 border-l-2 border-tertiary/20">
+                        <h4 class="font-headline font-bold text-tertiary mb-2">
+                            MARKET VISIBILITY
+                        </h4>
+                        <p
+                            class="text-on-surface-variant text-sm leading-relaxed"
+                        >
+                            Once activated, your champion will be visible to all
+                            scouts and masters across the Citadel network.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <!-- Firebase SDK -->
+        <script
+            defer
+            src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"
+        ></script>
+        <script
+            defer
+            src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"
+        ></script>
+        <script
+            defer
+            src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"
+        ></script>
+        <!-- Link config -->
+        <script defer src="./firebase.config.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+        <script src="./js/create-product.js"></script>
+    </body>
+</html>

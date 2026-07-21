@@ -1,0 +1,603 @@
+<!doctype html>
+
+<html class="dark" lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+        <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600;700;800&amp;display=swap"
+            rel="stylesheet"
+        />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+            rel="stylesheet"
+        />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+            rel="stylesheet"
+        />
+        <script id="tailwind-config">
+            tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        colors: {
+                            "inverse-on-surface": "#4d556b",
+                            "secondary-container": "#00677e",
+                            "on-secondary-fixed-variant": "#00586c",
+                            "on-tertiary-fixed-variant": "#780021",
+                            "on-primary-fixed-variant": "#665500",
+                            "surface-tint": "#ffe792",
+                            "surface-container-highest": "#192540",
+                            background: "#060e20",
+                            "on-background": "#dee5ff",
+                            "tertiary-fixed-dim": "#ff7986",
+                            "surface-variant": "#192540",
+                            "surface-dim": "#060e20",
+                            "outline-variant": "#40485d",
+                            "primary-fixed": "#ffd709",
+                            "primary-dim": "#efc900",
+                            "on-secondary-container": "#eefaff",
+                            secondary: "#00d2fd",
+                            "on-surface-variant": "#a3aac4",
+                            "surface-container-low": "#091328",
+                            "primary-fixed-dim": "#efc900",
+                            "surface-container-high": "#141f38",
+                            "inverse-surface": "#faf8ff",
+                            tertiary: "#ff6f7e",
+                            "secondary-fixed-dim": "#1cd5ff",
+                            "on-error": "#490006",
+                            primary: "#ffe792",
+                            error: "#ff716c",
+                            "on-surface": "#dee5ff",
+                            "tertiary-container": "#fc4563",
+                            outline: "#6d758c",
+                            "on-error-container": "#ffa8a3",
+                            "on-tertiary-fixed": "#39000b",
+                            "surface-container-lowest": "#000000",
+                            "tertiary-fixed": "#ff9099",
+                            "on-tertiary": "#490010",
+                            "tertiary-dim": "#ff6f7e",
+                            "surface-container": "#0f1930",
+                            "secondary-dim": "#00c3eb",
+                            "error-container": "#9f0519",
+                            "on-tertiary-container": "#100001",
+                            "surface-bright": "#1f2b49",
+                            "on-primary": "#655400",
+                            "inverse-primary": "#705e00",
+                            "on-primary-fixed": "#453900",
+                            "on-secondary": "#004352",
+                            "error-dim": "#d7383b",
+                            "secondary-fixed": "#79dfff",
+                            surface: "#060e20",
+                            "on-secondary-fixed": "#003a47",
+                            "on-primary-container": "#5b4b00",
+                            "primary-container": "#ffd709",
+                        },
+                        fontFamily: {
+                            headline: ["Space Grotesk"],
+                            body: ["Manrope"],
+                            label: ["Manrope"],
+                        },
+                        borderRadius: {
+                            DEFAULT: "0.25rem",
+                            lg: "0.5rem",
+                            xl: "0.75rem",
+                            full: "9999px",
+                        },
+                    },
+                },
+            };
+        </script>
+        <style>
+            .material-symbols-outlined {
+                font-variation-settings:
+                    "FILL" 0,
+                    "wght" 400,
+                    "GRAD" 0,
+                    "opsz" 24;
+            }
+            .clipped-corner {
+                clip-path: polygon(
+                    10% 0,
+                    100% 0,
+                    100% 70%,
+                    90% 100%,
+                    0 100%,
+                    0 30%
+                );
+            }
+            .hero-glow {
+                box-shadow: 0 0 60px -15px rgba(0, 212, 255, 0.4);
+            }
+            .gold-gradient-bg {
+                background: linear-gradient(135deg, #ffe792 0%, #ffd709 100%);
+            }
+        </style>
+    </head>
+    <body
+        class="bg-background text-on-background font-body selection:bg-secondary/30"
+    >
+        <!-- TopNavBar -->
+        <header
+            class="bg-slate-950/60 backdrop-blur-xl docked full-width top-0 sticky z-50 shadow-[0_4px_20px_-2px_rgba(0,212,255,0.15)]"
+        >
+            <div
+                class="flex justify-between items-center w-full px-8 py-4 max-w-[1920px] mx-auto"
+            >
+                <div class="flex items-center gap-8">
+                    <a
+                        class="text-2xl font-black italic text-transparent bg-clip-text bg-gradient-to-br from-amber-200 to-yellow-500 font-['Space_Grotesk'] tracking-tighter uppercase"
+                        href="iiii.html"
+                        >KINETIC AEGIS</a
+                    >
+                    <nav class="hidden md:flex items-center gap-6">
+                        <a
+                            class="text-slate-400 hover:text-amber-200 transition-colors font-['Space_Grotesk'] tracking-tighter uppercase font-bold"
+                            href="#"
+                            >Arena</a
+                        >
+                        <a
+                            class="text-slate-400 hover:text-amber-200 transition-colors font-['Space_Grotesk'] tracking-tighter uppercase font-bold"
+                            href="#"
+                            >Vault</a
+                        >
+                        <a
+                            class="text-slate-400 hover:text-amber-200 transition-colors font-['Space_Grotesk'] tracking-tighter uppercase font-bold"
+                            href="#"
+                            >Market</a
+                        >
+                    </nav>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button
+                        class="material-symbols-outlined text-slate-400 hover:text-amber-200 transition-colors p-2 hover:bg-white/5 active:scale-95 duration-200 ease-out"
+                        data-icon="notifications"
+                    >
+                        notifications
+                    </button>
+                    <button
+                        class="material-symbols-outlined text-slate-400 hover:text-amber-200 transition-colors p-2 hover:bg-white/5 active:scale-95 duration-200 ease-out"
+                        data-icon="account_circle"
+                    >
+                        account_circle
+                    </button>
+                </div>
+            </div>
+        </header>
+        <main class="relative min-h-screen">
+            <!-- Hero Detail Section -->
+            <section
+                class="relative w-full h-[716px] flex items-end overflow-hidden"
+            >
+                <div class="absolute inset-0 z-0">
+                    <img
+                        class="w-full h-full object-cover opacity-60 scale-105"
+                        data-alt="Cinematic wide shot of a legendary futuristic warrior in neon blue and gold armor, dramatic lighting with sparks and ethereal energy"
+                        src="https://lienquan.garena.vn/wp-content/uploads/2024/05/90cd11fae49cc1f2d032cf6042e5410b6593edf516ed51.jpg"
+                    />
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent"
+                    ></div>
+                </div>
+                <div
+                    class="container mx-auto px-8 pb-16 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-end"
+                >
+                    <div class="lg:col-span-8">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span
+                                class="bg-tertiary-container text-on-tertiary-container px-3 py-1 rounded-full text-xs font-black uppercase tracking-widest"
+                                >Legendary Tier</span
+                            >
+                            <div class="flex items-center gap-1 text-secondary">
+                                <span
+                                    class="material-symbols-outlined text-sm"
+                                    data-icon="verified"
+                                    style="
+                                        font-variation-settings: &quot;FILL&quot;
+                                            1;
+                                    "
+                                    >verified</span
+                                >
+                                <span
+                                    class="text-xs font-bold uppercase tracking-wider"
+                                    >Verified Account</span
+                                >
+                            </div>
+                        </div>
+                        <h1
+                            class="font-headline text-5xl md:text-7xl font-bold tracking-tighter text-on-background mb-4 uppercase"
+                        >
+                            Lauriel Thứ nguyên vệ thần
+                        </h1>
+                        <p
+                            class="text-on-surface-variant max-w-2xl text-lg mb-8 leading-relaxed"
+                        >
+                            The ultimate collection for competitive mastery.
+                            Featuring the complete Nakroth cyber-skin set and
+                            ultra-rare seasonal rewards. Built for the gods of
+                            the Arena.
+                        </p>
+                        <!-- Quick Stats -->
+                        <div class="flex flex-wrap gap-8">
+                            <div class="flex flex-col">
+                                <span
+                                    class="text-slate-500 font-label text-xs uppercase tracking-widest mb-1"
+                                    >Current Rank</span
+                                >
+                                <span
+                                    class="text-secondary font-headline text-3xl font-bold"
+                                    >MYTHIC</span
+                                >
+                            </div>
+                            <div class="flex flex-col">
+                                <span
+                                    class="text-slate-500 font-label text-xs uppercase tracking-widest mb-1"
+                                    >Win Rate</span
+                                >
+                                <span
+                                    class="text-primary font-headline text-3xl font-bold"
+                                    >78.4%</span
+                                >
+                            </div>
+                            <div class="flex flex-col">
+                                <span
+                                    class="text-slate-500 font-label text-xs uppercase tracking-widest mb-1"
+                                    >Player Level</span
+                                >
+                                <span
+                                    class="text-on-background font-headline text-3xl font-bold"
+                                    >LVL 30</span
+                                >
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Content Grid -->
+            <section
+                class="container mx-auto px-8 py-20 grid grid-cols-1 lg:grid-cols-12 gap-12"
+            >
+                <!-- Main Content Area -->
+                <div class="lg:col-span-8 space-y-16">
+                    <!-- Inventory Highlights: Main Skins -->
+                    <div>
+                        <div class="flex items-center justify-between mb-8">
+                            <h3
+                                class="font-headline text-2xl font-bold uppercase tracking-tight flex items-center gap-3"
+                            >
+                                <span
+                                    class="w-8 h-1 bg-secondary inline-block"
+                                ></span>
+                                Main Skins Collection
+                            </h3>
+                            <span class="text-slate-500 text-sm font-label"
+                                >12 Premium Skins</span
+                            >
+                        </div>
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+                            <!-- Skin Card 1 -->
+                            <div
+                                class="bg-surface-container-low rounded-xl overflow-hidden group hover:shadow-[0_0_20px_rgba(0,212,255,0.15)] transition-all duration-300"
+                            >
+                                <div
+                                    class="aspect-[3/4] overflow-hidden relative"
+                                >
+                                    <img
+                                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                        data-alt="Digital art of a legendary gaming character skin with glowing neon highlights and intricate armor detail"
+                                        src="https://lienquan.garena.vn/wp-content/uploads/2024/05/19613.jpg"
+                                    />
+                                    <div
+                                        class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black to-transparent"
+                                    >
+                                        <span
+                                            class="text-secondary font-headline font-bold text-sm tracking-tighter uppercase"
+                                            >Elsu DJ</span
+                                        >
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Skin Card 2 -->
+                            <div
+                                class="bg-surface-container-low rounded-xl overflow-hidden group hover:shadow-[0_0_20px_rgba(0,212,255,0.15)] transition-all duration-300"
+                            >
+                                <div
+                                    class="aspect-[3/4] overflow-hidden relative"
+                                >
+                                    <img
+                                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                        data-alt="Abstract vibrant gaming skin texture with gold and violet flowing patterns"
+                                        src="https://lienquan.garena.vn/wp-content/uploads/2024/05/12912.jpg"
+                                    />
+                                    <div
+                                        class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black to-transparent"
+                                    >
+                                        <span
+                                            class="text-primary font-headline font-bold text-sm tracking-tighter uppercase"
+                                        >
+                                            Triệu Vân Minh Chung Long Đế</span
+                                        >
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Skin Card 3 -->
+                            <div
+                                class="bg-surface-container-low rounded-xl overflow-hidden group hover:shadow-[0_0_20px_rgba(0,212,255,0.15)] transition-all duration-300"
+                            >
+                                <div
+                                    class="aspect-[3/4] overflow-hidden relative"
+                                >
+                                    <img
+                                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                        data-alt="Intense close-up of a fantasy character's glowing eye and helmet with electric blue sparks"
+                                        src="https://lienquan.garena.vn/wp-content/uploads/2024/05/161ba6e5aebd3e834e17d3c8ad8323e06603970536e021.jpg"
+                                    />
+                                    <div
+                                        class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black to-transparent"
+                                    >
+                                        <span
+                                            class="text-tertiary font-headline font-bold text-sm tracking-tighter uppercase"
+                                        >
+                                            Bijan Kình thiên Long Kỵ</span
+                                        >
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Rare Heroes Grid -->
+                    <div class="bg-surface-container-low p-8 rounded-2xl">
+                        <h3
+                            class="font-headline text-2xl font-bold uppercase tracking-tight mb-8 flex items-center gap-3"
+                        >
+                            <span
+                                class="w-8 h-1 bg-primary inline-block"
+                            ></span>
+                            Rare Hero Unlocks
+                        </h3>
+                        <div class="grid grid-cols-4 md:grid-cols-6 gap-4">
+                            <!-- Hero Icon Loop -->
+                            <div class="flex flex-col items-center gap-2">
+                                <div
+                                    class="w-16 h-16 rounded-full border-2 border-secondary/30 p-1"
+                                >
+                                    <div
+                                        class="w-full h-full rounded-full bg-surface-container-highest overflow-hidden"
+                                    >
+                                        <img
+                                            class="w-full h-full object-cover"
+                                            data-alt="Stylized portrait icon of a fantasy rogue hero"
+                                            src="https://i.pinimg.com/736x/e4/74/9a/e4749a6b487ffef9249c745392220eec.jpg"
+                                        />
+                                    </div>
+                                </div>
+                                <span
+                                    class="text-[10px] font-bold uppercase tracking-tighter text-slate-400"
+                                    >Hayate tu di thánh đế</span
+                                >
+                            </div>
+                            <div class="flex flex-col items-center gap-2">
+                                <div
+                                    class="w-16 h-16 rounded-full border-2 border-primary/30 p-1"
+                                >
+                                    <div
+                                        class="w-full h-full rounded-full bg-surface-container-highest overflow-hidden"
+                                    >
+                                        <img
+                                            class="w-full h-full object-cover"
+                                            data-alt="Portrait of a armored knight hero character icon"
+                                            src="https://lienquan.garena.vn/wp-content/uploads/2024/05/13314.jpg"
+                                        />
+                                    </div>
+                                </div>
+                                <span
+                                    class="text-[10px] font-bold uppercase tracking-tighter text-slate-400"
+                                    >Valhein Thứ nguyên vệ thần</span
+                                >
+                            </div>
+                            <div
+                                class="flex flex-col items-center gap-2 opacity-50"
+                            >
+                                <div
+                                    class="w-16 h-16 rounded-full border-2 border-outline-variant p-1"
+                                >
+                                    <div
+                                        class="w-full h-full rounded-full bg-surface-container-highest overflow-hidden flex items-center justify-center"
+                                    >
+                                        <span
+                                            class="material-symbols-outlined text-slate-600"
+                                            data-icon="lock"
+                                            >lock</span
+                                        >
+                                    </div>
+                                </div>
+                                <span
+                                    class="text-[10px] font-bold uppercase tracking-tighter text-slate-500"
+                                    >Locked</span
+                                >
+                            </div>
+                            <!-- ... more icons ... -->
+                        </div>
+                    </div>
+                </div>
+                <!-- Sticky Purchase Panel -->
+                <div class="lg:col-span-4">
+                    <div class="sticky top-28 space-y-6">
+                        <!-- Main Card -->
+                        <div
+                            class="bg-surface-container-high p-8 rounded-2xl shadow-xl relative overflow-hidden group"
+                        >
+                            <!-- Decorative Neon Line -->
+                            <div
+                                class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-secondary to-transparent"
+                            ></div>
+                            <div class="flex justify-between items-start mb-6">
+                                <div>
+                                    <span
+                                        class="text-slate-500 font-label text-xs uppercase tracking-widest mb-1 block"
+                                        >Account ID</span
+                                    >
+                                    <h4
+                                        class="font-headline font-bold text-on-background"
+                                    >
+                                        #AEGIS-8892-KR
+                                    </h4>
+                                </div>
+                                <div
+                                    class="bg-secondary/10 text-secondary p-2 rounded-lg"
+                                >
+                                    <span
+                                        class="material-symbols-outlined"
+                                        data-icon="shield_with_heart"
+                                        style="
+                                            font-variation-settings: &quot;FILL&quot;
+                                                1;
+                                        "
+                                        >shield_with_heart</span
+                                    >
+                                </div>
+                            </div>
+                            <div class="mb-8">
+                                <span
+                                    class="text-slate-500 font-label text-xs uppercase tracking-widest mb-1 block"
+                                    >Premium Price</span
+                                >
+                                <div class="flex items-baseline gap-2">
+                                    <span
+                                        class="text-4xl font-headline font-black text-primary"
+                                        >150.000</span
+                                    >
+                                    <span class="text-primary font-bold"
+                                        >đ</span
+                                    >
+                                </div>
+                            </div>
+                            <button
+                                class="w-full py-5 gold-gradient-bg text-on-primary-fixed font-headline font-black uppercase tracking-widest text-lg clipped-corner active:scale-[0.98] transition-all flex items-center justify-center gap-3"
+                            >
+                                <span
+                                    class="material-symbols-outlined"
+                                    data-icon="shopping_cart"
+                                    >shopping_cart</span
+                                >
+                                Buy Now
+                            </button>
+                            <div class="mt-8 space-y-4">
+                                <div
+                                    class="flex items-center gap-3 text-sm text-on-surface-variant"
+                                >
+                                    <span
+                                        class="material-symbols-outlined text-secondary text-base"
+                                        data-icon="bolt"
+                                        >bolt</span
+                                    >
+                                    Instant account delivery to email
+                                </div>
+                                <div
+                                    class="flex items-center gap-3 text-sm text-on-surface-variant"
+                                >
+                                    <span
+                                        class="material-symbols-outlined text-secondary text-base"
+                                        data-icon="history_edu"
+                                        >history_edu</span
+                                    >
+                                    Full account transfer documents
+                                </div>
+                                <div
+                                    class="flex items-center gap-3 text-sm text-on-surface-variant"
+                                >
+                                    <span
+                                        class="material-symbols-outlined text-secondary text-base"
+                                        data-icon="support_agent"
+                                        >support_agent</span
+                                    >
+                                    24/7 dedicated support priority
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Trust Card -->
+                        <div
+                            class="bg-slate-900/40 p-6 rounded-xl border border-white/5 flex items-center gap-4"
+                        >
+                            <div class="flex -space-x-3">
+                                <div
+                                    class="w-10 h-10 rounded-full border-2 border-background bg-slate-800 flex items-center justify-center overflow-hidden"
+                                >
+                                    <img
+                                        class="w-full h-full object-cover"
+                                        data-alt="Customer avatar"
+                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCvs4OC-m2HMpT9EM0IcSKqsj37M8_U4oblpaKpkFJQLSL6AGogpXuQIKX6XebyD_WCmef7HHTJh-_ovKmhv21i3oWPD3WKGurDe3zFRdCAYy6xcCjMJDMeMzsvIWUi8t1bgbVdqm2EJESu9P7nNJlQA70CWSAq0for7O-cqCf0PliUOoreOkxxy-Xg-9wNHrxt5MoTbqDmQx7vhXrWOPeTPOffKgOFljQCop4AWNGQWWJmrtVqRhSwmMEw-ljZcVjKVbkJIpnxA0"
+                                    />
+                                </div>
+                                <div
+                                    class="w-10 h-10 rounded-full border-2 border-background bg-slate-800 flex items-center justify-center overflow-hidden"
+                                >
+                                    <img
+                                        class="w-full h-full object-cover"
+                                        data-alt="Customer avatar"
+                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZNZptWXpDwWEHW6ugVhHNsssjpZu0oYvyTaF24sI4OpdHnjlxgbw7GMdr30Z0esCPWdrtW1AUesdMQxYL-dA_KbQe9RYEJCRbgDMmqJxds6YMn3fTLzOrYKJfehcmB0dZXVwbUN-_GOlD9ibTz3zBg5auIhe2CnHa4mFVJLiYwmQllADAJ10rp75G4mgaI8y89uKzrWvIX5EAIUO4CcHh5dzC1NFD-5DScHu3GZQASh4i-ZVx-XozeVYix0jK4vD1vLaffDOtfBk"
+                                    />
+                                </div>
+                                <div
+                                    class="w-10 h-10 rounded-full border-2 border-background bg-slate-800 flex items-center justify-center overflow-hidden"
+                                >
+                                    <img
+                                        class="w-full h-full object-cover"
+                                        data-alt="Customer avatar"
+                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBt5sXQCQ_48E44UuePDqgG27wZp8PYM9Yk-eeA5OlV5D9u6aUix6dihgA0G7Sc4mWx29IpRLwZCqnEG8174ugV9vqCjJBr37twq_CGROqRLCQQz3DVe5JjmC-_Tr5qjSsX0O0LHfLfTrtM_q5n-1EE2m_yh-P3oOKYZSs3lM0FCzyBOKcGrmb5iV_FTCpdSkBVJqUBr7eGPL8B4IAeCeHFS9XeHucOHUYatOn8lYfJOkl-fSn_HhVg9qOAsiZLDrFJdfwGlm1_NT0"
+                                    />
+                                </div>
+                            </div>
+                            <div>
+                                <p
+                                    class="text-xs text-on-surface uppercase font-black tracking-widest"
+                                >
+                                    140+ SUCCESSFUL TRADES
+                                </p>
+                                <p class="text-[10px] text-slate-500 uppercase">
+                                    Trusted by the community
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <!-- Footer -->
+        <footer class="bg-slate-950 w-full mt-auto border-t border-white/5">
+            <div
+                class="flex flex-col md:flex-row justify-between items-center w-full px-12 py-8 gap-6 max-w-[1920px] mx-auto"
+            >
+                <div
+                    class="text-slate-500 font-['Manrope'] text-xs tracking-widest uppercase"
+                >
+                    © 2024 KINETIC AEGIS. ALL RIGHTS RESERVED. ARMOR UP.
+                </div>
+                <div class="flex flex-wrap justify-center gap-8">
+                    <a
+                        class="text-slate-500 hover:text-cyan-400 transition-colors font-['Manrope'] text-xs tracking-widest uppercase"
+                        href="#"
+                        >Legal</a
+                    >
+                    <a
+                        class="text-slate-500 hover:text-cyan-400 transition-colors font-['Manrope'] text-xs tracking-widest uppercase"
+                        href="#"
+                        >Support</a
+                    >
+                    <a
+                        class="text-slate-500 hover:text-cyan-400 transition-colors font-['Manrope'] text-xs tracking-widest uppercase"
+                        href="#"
+                        >Terms of Service</a
+                    >
+                    <a
+                        class="text-slate-500 hover:text-cyan-400 transition-colors font-['Manrope'] text-xs tracking-widest uppercase"
+                        href="#"
+                        >Privacy Policy</a
+                    >
+                </div>
+            </div>
+        </footer>
+    </body>
+</html>
